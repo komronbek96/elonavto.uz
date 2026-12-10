@@ -1,0 +1,3348 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UZAVTO ELON — Avtomobil E'lonlari</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* ==================== VARIABLES ==================== */
+:root {
+  --primary: #0A84FF;
+  --primary-dark: #0066CC;
+  --primary-light: #E8F2FF;
+  --dark: #111827;
+  --dark-2: #1F2937;
+  --gray: #6B7280;
+  --gray-light: #F3F4F6;
+  --white: #FFFFFF;
+  --success: #10B981;
+  --danger: #EF4444;
+  --warning: #F59E0B;
+  --gold: #FFB800;
+  --border: #E5E7EB;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+  --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+  --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+  --shadow-xl: 0 25px 50px -12px rgba(0,0,0,0.25);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 20px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --dark: #F9FAFB;
+  --dark-2: #F3F4F6;
+  --gray: #9CA3AF;
+  --gray-light: #1F2937;
+  --white: #111827;
+  --border: #374151;
+  --primary-light: #1E3A5F;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--gray-light);
+  color: var(--dark);
+  line-height: 1.6;
+  transition: background 0.3s, color 0.3s;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; font-weight: 700; line-height: 1.2; }
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+img { max-width: 100%; display: block; }
+input, select, textarea { font-family: inherit; }
+
+/* ==================== HEADER ==================== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.logo-icon {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, var(--primary), #00C6FF);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+  box-shadow: 0 4px 12px rgba(10, 132, 255, 0.3);
+}
+
+.logo span { color: var(--primary); }
+
+.nav-menu {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex: 1;
+}
+
+.nav-link {
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--gray);
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.nav-link:hover, .nav-link.active {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn {
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 14px;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 4px 12px rgba(10, 132, 255, 0.3);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(10, 132, 255, 0.4);
+}
+
+.btn-success {
+  background: var(--success);
+  color: white;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn-success:hover {
+  background: #059669;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--dark);
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.btn-ghost {
+  color: var(--gray);
+  padding: 8px 12px;
+}
+
+.btn-ghost:hover { background: var(--gray-light); color: var(--dark); }
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray);
+  transition: var(--transition);
+  position: relative;
+  font-size: 16px;
+}
+
+.icon-btn:hover { background: var(--primary-light); color: var(--primary); }
+
+.badge-count {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: var(--danger);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+.mobile-menu-btn { display: none; }
+
+/* ==================== HERO ==================== */
+.hero {
+  position: relative;
+  padding: 80px 24px 100px;
+  background: linear-gradient(135deg, #0A84FF 0%, #0066CC 50%, #003D7A 100%);
+  overflow: hidden;
+  color: white;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1920&q=80') center/cover;
+  opacity: 0.25;
+  mix-blend-mode: overlay;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -50%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255,255,255,0.15), transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+
+.hero p {
+  font-size: 18px;
+  opacity: 0.9;
+  margin-bottom: 40px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.search-box {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-xl);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.search-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+
+.search-tab {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--gray);
+  transition: var(--transition);
+}
+
+.search-tab.active {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.search-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.search-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.search-field select,
+.search-field input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  background: var(--white);
+  color: var(--dark);
+  transition: var(--transition);
+}
+
+.search-field select:focus,
+.search-field input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.1);
+}
+
+.search-btn {
+  height: 46px;
+  padding: 0 28px;
+  background: var(--primary);
+  color: white;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 15px;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+/* ==================== STATS ==================== */
+.stats-bar {
+  max-width: 1200px;
+  margin: -50px auto 0;
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 0 24px;
+}
+
+.stat-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+  border: 1px solid var(--border);
+}
+
+.stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: white;
+}
+
+.stat-value {
+  font-family: 'Poppins', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--dark);
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--gray);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* ==================== SECTIONS ==================== */
+.section {
+  max-width: 1400px;
+  margin: 60px auto;
+  padding: 0 24px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.section-title {
+  font-size: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title .emoji { font-size: 26px; }
+
+.section-link {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition);
+}
+
+.section-link:hover { gap: 10px; }
+
+/* ==================== CAR CARDS ==================== */
+.cars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.car-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  cursor: pointer;
+  position: relative;
+  border: 1px solid var(--border);
+  animation: fadeInUp 0.5s ease backwards;
+}
+
+.car-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.car-card.vip {
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 4px rgba(255, 184, 0, 0.1), var(--shadow-md);
+}
+
+.car-card.vip::before {
+  content: '👑 VIP';
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  background: linear-gradient(135deg, #FFB800, #FF8C00);
+  color: white;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(255, 184, 0, 0.4);
+}
+
+.car-image {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #E5E7EB, #D1D5DB);
+}
+
+.car-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.car-card:hover .car-image img { transform: scale(1.08); }
+
+.car-badges {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  color: white;
+  backdrop-filter: blur(10px);
+}
+
+.badge-new { background: rgba(16, 185, 129, 0.95); }
+.badge-hot { background: rgba(239, 68, 68, 0.95); }
+
+.fav-btn {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray);
+  font-size: 16px;
+  transition: var(--transition);
+  z-index: 3;
+  box-shadow: var(--shadow);
+}
+
+.fav-btn:hover { transform: scale(1.15); color: var(--danger); }
+.fav-btn.active { color: var(--danger); background: #FEE2E2; }
+.fav-btn.active i { animation: heartBeat 0.4s; }
+
+.car-body { padding: 16px; }
+
+.car-brand {
+  font-size: 12px;
+  color: var(--primary);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.car-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.car-price {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.car-price small {
+  font-size: 13px;
+  color: var(--gray);
+  font-weight: 500;
+}
+
+.car-specs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+.spec {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 11px;
+  color: var(--gray);
+  text-align: center;
+  gap: 2px;
+}
+
+.spec i { color: var(--primary); font-size: 13px; }
+.spec strong { color: var(--dark); font-size: 12px; font-weight: 700; }
+
+.car-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--gray);
+}
+
+.car-location { display: flex; align-items: center; gap: 4px; }
+.car-views { display: flex; align-items: center; gap: 4px; }
+
+/* ==================== BRANDS ==================== */
+.brands-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px;
+}
+
+.brand-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 16px;
+  text-align: center;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.brand-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.brand-logo {
+  font-size: 32px;
+  margin-bottom: 10px;
+  font-weight: 800;
+  color: var(--primary);
+  font-family: 'Poppins', sans-serif;
+}
+
+.brand-name { font-weight: 600; font-size: 14px; color: var(--dark); }
+.brand-count { font-size: 12px; color: var(--gray); margin-top: 2px; }
+
+/* ==================== FILTERS PAGE ==================== */
+.page-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 24px;
+}
+
+.page-header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.page-title { font-size: 22px; font-weight: 700; }
+.page-subtitle { font-size: 14px; color: var(--gray); }
+
+.cars-layout {
+  max-width: 1400px;
+  margin: 24px auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.filters-panel {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px;
+  border: 1px solid var(--border);
+  position: sticky;
+  top: 90px;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+}
+
+.filters-panel::-webkit-scrollbar { width: 6px; }
+.filters-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+.filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.filter-header h3 { font-size: 16px; }
+
+.filter-clear {
+  font-size: 12px;
+  color: var(--danger);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-group { margin-bottom: 20px; }
+
+.filter-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gray);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.filter-group select,
+.filter-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  background: var(--white);
+  color: var(--dark);
+  transition: var(--transition);
+}
+
+.filter-group select:focus,
+.filter-group input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.range-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.results-count { font-size: 14px; color: var(--gray); }
+.results-count strong { color: var(--dark); font-weight: 700; }
+
+.sort-select {
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--white);
+  color: var(--dark);
+  cursor: pointer;
+}
+
+/* ==================== MODAL ==================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+}
+
+.modal-overlay.active { opacity: 1; visibility: visible; }
+
+.modal {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: scale(0.9) translateY(20px);
+  transition: var(--transition);
+  box-shadow: var(--shadow-xl);
+}
+
+.modal-overlay.active .modal { transform: scale(1) translateY(0); }
+
+.modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: var(--white);
+  z-index: 2;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.modal-header h2 { font-size: 20px; }
+
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray);
+  transition: var(--transition);
+  font-size: 16px;
+}
+
+.modal-close:hover { background: var(--gray-light); color: var(--dark); }
+
+.modal-body { padding: 24px; }
+
+.modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ==================== FORM ==================== */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group { margin-bottom: 0; }
+.form-group.full { grid-column: 1 / -1; }
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+
+.form-group label .required { color: var(--danger); }
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  background: var(--white);
+  color: var(--dark);
+  transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.1);
+}
+
+.form-group textarea { resize: vertical; min-height: 100px; }
+
+.form-section-title {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+  padding-top: 12px;
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.image-upload {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  text-align: center;
+  transition: var(--transition);
+  cursor: pointer;
+  grid-column: 1 / -1;
+}
+
+.image-upload:hover, .image-upload.dragover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.image-upload i { font-size: 32px; color: var(--primary); margin-bottom: 12px; }
+.image-upload p { font-size: 14px; color: var(--gray); }
+.image-upload p strong { color: var(--primary); }
+
+.image-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+  grid-column: 1 / -1;
+}
+
+.preview-item {
+  position: relative;
+  aspect-ratio: 4/3;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 2px solid var(--border);
+}
+
+.preview-item img { width: 100%; height: 100%; object-fit: cover; }
+
+.preview-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.95);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+
+.preview-main {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  background: rgba(10, 132, 255, 0.95);
+  color: white;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* ==================== CAR DETAIL ==================== */
+.detail-layout {
+  max-width: 1400px;
+  margin: 24px auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 24px;
+  align-items: start;
+}
+
+.gallery {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.gallery-main {
+  position: relative;
+  aspect-ratio: 16/10;
+  background: var(--gray-light);
+}
+
+.gallery-main img { width: 100%; height: 100%; object-fit: cover; }
+
+.gallery-thumbs {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.gallery-thumb {
+  width: 90px;
+  height: 68px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.gallery-thumb.active { border-color: var(--primary); }
+.gallery-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+.detail-info {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 24px;
+  border: 1px solid var(--border);
+  margin-top: 20px;
+}
+
+.detail-info h2 { font-size: 22px; margin-bottom: 16px; }
+
+.detail-specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.detail-spec {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: var(--gray-light);
+  border-radius: var(--radius-sm);
+}
+
+.detail-spec i { color: var(--primary); font-size: 18px; }
+.detail-spec-label { font-size: 11px; color: var(--gray); }
+.detail-spec-value { font-size: 13px; font-weight: 700; color: var(--dark); }
+
+.sidebar-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 24px;
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+  position: sticky;
+  top: 90px;
+}
+
+.sidebar-price {
+  font-family: 'Poppins', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.sidebar-price-sub { font-size: 13px; color: var(--gray); margin-bottom: 20px; }
+
+.seller-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.seller-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), #00C6FF);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.seller-name { font-weight: 700; font-size: 15px; }
+.seller-status { font-size: 12px; color: var(--success); display: flex; align-items: center; gap: 4px; }
+.seller-status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
+
+.action-buttons { display: flex; flex-direction: column; gap: 10px; }
+
+.action-buttons .btn { justify-content: center; width: 100%; padding: 14px; }
+
+.action-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+.action-row .btn { padding: 10px; font-size: 13px; }
+
+/* ==================== CHAT ==================== */
+.chat-layout {
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+  height: calc(100vh - 140px);
+}
+
+.chat-list {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+.chat-item {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  gap: 12px;
+}
+
+.chat-item:hover, .chat-item.active { background: var(--primary-light); }
+
+.chat-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), #00C6FF);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.chat-preview { flex: 1; min-width: 0; }
+.chat-name { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
+.chat-last { font-size: 12px; color: var(--gray); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.chat-window {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--gray-light);
+}
+
+.message {
+  max-width: 70%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  position: relative;
+  animation: fadeInUp 0.3s;
+}
+
+.message.sent {
+  align-self: flex-end;
+  background: var(--primary);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.message.received {
+  align-self: flex-start;
+  background: var(--white);
+  color: var(--dark);
+  border-bottom-left-radius: 4px;
+  box-shadow: var(--shadow-sm);
+}
+
+.message-time { font-size: 10px; opacity: 0.7; margin-top: 4px; display: block; }
+
+.chat-input {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+  background: var(--white);
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 24px;
+  font-size: 14px;
+  background: var(--gray-light);
+}
+
+.chat-input input:focus { outline: none; border-color: var(--primary); }
+
+.chat-send {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.chat-send:hover { background: var(--primary-dark); transform: scale(1.05); }
+
+/* ==================== PROFILE ==================== */
+.profile-header {
+  background: linear-gradient(135deg, var(--primary), #0066CC);
+  padding: 40px 24px;
+  color: white;
+}
+
+.profile-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.profile-avatar-lg {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  font-weight: 800;
+  border: 4px solid rgba(255,255,255,0.3);
+}
+
+.profile-info h1 { font-size: 28px; margin-bottom: 4px; }
+.profile-info p { opacity: 0.9; font-size: 14px; }
+
+.profile-stats {
+  display: flex;
+  gap: 24px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.profile-stat { text-align: center; }
+.profile-stat-value { font-size: 22px; font-weight: 800; font-family: 'Poppins', sans-serif; }
+.profile-stat-label { font-size: 12px; opacity: 0.8; }
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+  overflow-x: auto;
+}
+
+.tab {
+  padding: 12px 20px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--gray);
+  border-bottom: 2px solid transparent;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+.tab:hover { color: var(--primary); }
+
+/* ==================== ADMIN ==================== */
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-stat {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.admin-stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: white;
+}
+
+.admin-stat-value { font-size: 24px; font-weight: 800; font-family: 'Poppins', sans-serif; }
+.admin-stat-label { font-size: 12px; color: var(--gray); }
+
+.data-table {
+  width: 100%;
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  border-collapse: collapse;
+}
+
+.data-table th, .data-table td {
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table th {
+  background: var(--gray-light);
+  font-weight: 700;
+  color: var(--gray);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover { background: var(--primary-light); }
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.status-active { background: #D1FAE5; color: #065F46; }
+.status-pending { background: #FEF3C7; color: #92400E; }
+.status-sold { background: #DBEAFE; color: #1E40AF; }
+.status-rejected { background: #FEE2E2; color: #991B1B; }
+
+/* ==================== TOAST ==================== */
+.toast-container {
+  position: fixed;
+  top: 90px;
+  right: 24px;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  box-shadow: var(--shadow-lg);
+  border-left: 4px solid var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 280px;
+  max-width: 380px;
+  animation: slideInRight 0.3s ease, fadeOut 0.3s ease 3.5s forwards;
+  pointer-events: auto;
+  font-size: 14px;
+}
+
+.toast.success { border-left-color: var(--success); }
+.toast.error { border-left-color: var(--danger); }
+.toast.warning { border-left-color: var(--warning); }
+.toast i { font-size: 18px; }
+.toast.success i { color: var(--success); }
+.toast.error i { color: var(--danger); }
+.toast.warning i { color: var(--warning); }
+
+/* ==================== EMPTY STATE ==================== */
+.empty-state {
+  text-align: center;
+  padding: 60px 24px;
+  color: var(--gray);
+}
+
+.empty-state i { font-size: 48px; color: var(--border); margin-bottom: 16px; }
+.empty-state h3 { font-size: 18px; color: var(--dark); margin-bottom: 8px; }
+.empty-state p { font-size: 14px; margin-bottom: 20px; }
+
+/* ==================== BOTTOM NAV (MOBILE) ==================== */
+.bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  z-index: 999;
+  padding: 6px 0;
+  box-shadow: 0 -4px 12px rgba(0,0,0,0.05);
+}
+
+.bottom-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px;
+  font-size: 10px;
+  color: var(--gray);
+  transition: var(--transition);
+  font-weight: 600;
+}
+
+.bottom-nav-item i { font-size: 18px; }
+.bottom-nav-item.active { color: var(--primary); }
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(100px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateX(100px); }
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.3); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.2); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--gray-light) 25%, var(--border) 50%, var(--gray-light) 75%);
+  background-size: 200% 100%;
+  animation: pulse 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+  .cars-layout { grid-template-columns: 1fr; }
+  .filters-panel { position: static; max-height: none; }
+  .detail-layout { grid-template-columns: 1fr; }
+  .sidebar-card { position: static; }
+  .chat-layout { grid-template-columns: 1fr; height: auto; }
+  .chat-list { max-height: 300px; }
+}
+
+@media (max-width: 768px) {
+  .nav-menu { display: none; }
+  .mobile-menu-btn { display: flex; }
+  .search-grid { grid-template-columns: 1fr 1fr; }
+  .search-btn { grid-column: 1 / -1; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .form-grid { grid-template-columns: 1fr; }
+  .header-inner { padding: 12px 16px; gap: 12px; }
+  .section { padding: 0 16px; margin: 40px auto; }
+  .bottom-nav { display: flex; }
+  body { padding-bottom: 70px; }
+  .toast-container { right: 16px; left: 16px; }
+  .toast { min-width: auto; }
+  .cars-layout { padding: 0 16px; }
+  .detail-layout { padding: 0 16px; }
+  .chat-layout { padding: 0 16px; }
+  .profile-header-inner { flex-direction: column; text-align: center; }
+  .profile-stats { justify-content: center; }
+}
+
+@media (max-width: 480px) {
+  .search-grid { grid-template-columns: 1fr; }
+  .stats-bar { grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 12px; }
+  .stat-card { padding: 16px 12px; }
+  .stat-value { font-size: 22px; }
+  .cars-grid { grid-template-columns: 1fr; }
+  .hero { padding: 50px 16px 70px; }
+  .hero h1 { font-size: 28px; }
+  .hero p { font-size: 15px; }
+  .search-box { padding: 16px; }
+  .section-title { font-size: 20px; }
+}
+
+/* Mobile menu */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 280px;
+  height: 100vh;
+  background: var(--white);
+  z-index: 2000;
+  padding: 20px;
+  transition: right 0.3s ease;
+  box-shadow: -4px 0 20px rgba(0,0,0,0.1);
+  overflow-y: auto;
+}
+
+.mobile-menu.open { right: 0; }
+
+.mobile-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mobile-menu .nav-link {
+  display: block;
+  padding: 14px 16px;
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1999;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+}
+
+.menu-overlay.active { opacity: 1; visibility: visible; }
+
+/* Utility */
+.hidden { display: none !important; }
+.text-center { text-align: center; }
+.mt-2 { margin-top: 8px; }
+.mt-4 { margin-top: 16px; }
+.mb-4 { margin-bottom: 16px; }
+</style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo" onclick="App.navigate('home')">
+      <div class="logo-icon"><i class="fas fa-car"></i></div>
+      <div>UZAVTO<span>ELON</span></div>
+    </div>
+    <nav class="nav-menu">
+      <a class="nav-link active" onclick="App.navigate('home')">Bosh sahifa</a>
+      <a class="nav-link" onclick="App.navigate('cars')">Avtomobillar</a>
+      <a class="nav-link" onclick="App.navigate('favorites')">Sevimlilar</a>
+      <a class="nav-link" onclick="App.navigate('chat')">Chat</a>
+      <a class="nav-link" onclick="App.navigate('profile')">Profil</a>
+      <a class="nav-link" onclick="App.navigate('admin')">Admin</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="App.toggleTheme()" title="Theme">
+        <i class="fas fa-moon" id="themeIcon"></i>
+      </button>
+      <button class="icon-btn" onclick="App.navigate('favorites')" title="Sevimlilar">
+        <i class="fas fa-heart"></i>
+        <span class="badge-count hidden" id="favCount">0</span>
+      </button>
+      <button class="icon-btn" onclick="App.navigate('chat')" title="Chat">
+        <i class="fas fa-comment"></i>
+        <span class="badge-count hidden" id="msgCount">0</span>
+      </button>
+      <button class="btn btn-primary" onclick="App.navigate('add')">
+        <i class="fas fa-plus"></i> E'lon berish
+      </button>
+      <button class="mobile-menu-btn icon-btn" onclick="App.toggleMenu()">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="menu-overlay" id="menuOverlay" onclick="App.toggleMenu()"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-header">
+    <div class="logo">
+      <div class="logo-icon"><i class="fas fa-car"></i></div>
+      <div>UZAVTO<span>ELON</span></div>
+    </div>
+    <button class="icon-btn" onclick="App.toggleMenu()"><i class="fas fa-times"></i></button>
+  </div>
+  <a class="nav-link active" onclick="App.navigate('home'); App.toggleMenu()">Bosh sahifa</a>
+  <a class="nav-link" onclick="App.navigate('cars'); App.toggleMenu()">Avtomobillar</a>
+  <a class="nav-link" onclick="App.navigate('favorites'); App.toggleMenu()">Sevimlilar</a>
+  <a class="nav-link" onclick="App.navigate('chat'); App.toggleMenu()">Chat</a>
+  <a class="nav-link" onclick="App.navigate('profile'); App.toggleMenu()">Profil</a>
+  <a class="nav-link" onclick="App.navigate('admin'); App.toggleMenu()">Admin Panel</a>
+  <a class="nav-link" onclick="App.navigate('add'); App.toggleMenu()">E'lon berish</a>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Main App Container -->
+<main id="app"></main>
+
+<!-- Bottom Nav (Mobile) -->
+<nav class="bottom-nav">
+  <a class="bottom-nav-item active" onclick="App.navigate('home')">
+    <i class="fas fa-home"></i><span>Asosiy</span>
+  </a>
+  <a class="bottom-nav-item" onclick="App.navigate('cars')">
+    <i class="fas fa-car"></i><span>Avto</span>
+  </a>
+  <a class="bottom-nav-item" onclick="App.navigate('add')">
+    <i class="fas fa-plus-circle"></i><span>E'lon</span>
+  </a>
+  <a class="bottom-nav-item" onclick="App.navigate('favorites')">
+    <i class="fas fa-heart"></i><span>Sevimli</span>
+  </a>
+  <a class="bottom-nav-item" onclick="App.navigate('profile')">
+    <i class="fas fa-user"></i><span>Profil</span>
+  </a>
+</nav>
+
+<script>
+/* ===================================================================
+   UZAVTO ELON — Asosiy JavaScript (localStorage-based)
+   =================================================================== */
+
+// ==================== MA'LUMOTLAR BAZASI ====================
+const DB = {
+  // ========== Avtomobil Brendlari ==========
+  brands: [
+    { id: 1, name: 'Chevrolet', logo: 'C', count: 1250 },
+    { id: 2, name: 'Kia', logo: 'K', count: 890 },
+    { id: 3, name: 'Hyundai', logo: 'H', count: 1100 },
+    { id: 4, name: 'BYD', logo: 'B', count: 340 },
+    { id: 5, name: 'Toyota', logo: 'T', count: 980 },
+    { id: 6, name: 'BMW', logo: 'B', count: 420 },
+    { id: 7, name: 'Mercedes-Benz', logo: 'M', count: 380 },
+    { id: 8, name: 'Volkswagen', logo: 'V', count: 290 },
+    { id: 9, name: 'Tesla', logo: 'T', count: 150 },
+    { id: 10, name: 'Audi', logo: 'A', count: 260 },
+    { id: 11, name: 'Honda', logo: 'H', count: 320 },
+    { id: 12, name: 'Lexus', logo: 'L', count: 180 },
+    { id: 13, name: 'Nissan', logo: 'N', count: 410 },
+    { id: 14, name: 'Ford', logo: 'F', count: 220 },
+    { id: 15, name: 'Lada', logo: 'L', count: 350 }
+  ],
+
+  // ========== O'zbekiston Viloyatlari ==========
+  regions: [
+    'Toshkent shahri', 'Toshkent viloyati', 'Samarqand', 'Buxoro',
+    'Navoiy', 'Andijon', 'Farg\'ona', 'Namangan', 'Jizzax',
+    'Qashqadaryo', 'Surxondaryo', 'Sirdaryo', 'Xorazm', 'Qoraqalpog\'iston'
+  ],
+
+  // ========== Kuzov Turlari ==========
+  bodyTypes: ['Sedan', 'SUV', 'Hatchback', 'Coupe', 'Minivan', 'Pickup', 'Wagon', 'Cabriolet'],
+
+  // ========== Yoqilg'i Turlari ==========
+  fuelTypes: ['Benzin', 'Dizel', 'Gaz', 'Gibrid', 'Elektr'],
+
+  // ========== Uzatma Turlari ==========
+  transmissions: ['Avtomat', 'Mexanika', 'Variator', 'Robot'],
+
+  // ========== Ranglar ==========
+  colors: ['Oq', 'Qora', 'Kulrang', 'Kumush', 'Qizil', 'Ko\'k', 'Yashil', 'Sariq', 'Jigarrang', 'Boshqa'],
+
+  // ========== Demo Avtomobillar ==========
+  cars: [
+    {
+      id: 1,
+      brand: 'Chevrolet',
+      model: 'Malibu 2',
+      year: 2023,
+      price: 385000000,
+      priceUsd: 30500,
+      mileage: 12000,
+      engine: 2.0,
+      fuel: 'Benzin',
+      transmission: 'Avtomat',
+      body: 'Sedan',
+      color: 'Oq',
+      region: 'Toshkent shahri',
+      city: 'Chilonzor',
+      phone: '+998 90 123 45 67',
+      telegram: '@malibu_seller',
+      description: 'Zo\'r holatda, to\'liq komplektatsiya, original rang. Birinchi qo\'ldan. Servis tarixi mavjud.',
+      images: [
+        'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80',
+        'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&q=80',
+        'https://images.unsplash.com/photo-1502877338535-766e1452684a?w=800&q=80'
+      ],
+      vip: true,
+      views: 1240,
+      favorites: 45,
+      status: 'active',
+      seller: 'Aziz Karimov',
+      sellerId: 1,
+      createdAt: Date.now() - 86400000 * 2,
+      hot: true
+    },
+    {
+      id: 2,
+      brand: 'Kia',
+      model: 'K5',
+      year: 2022,
+      price: 320000000,
+      priceUsd: 25300,
+      mileage: 25000,
+      engine: 2.0,
+      fuel: 'Benzin',
+      transmission: 'Avtomat',
+      body: 'Sedan',
+      color: 'Qora',
+      region: 'Toshkent shahri',
+      city: 'Yunusobod',
+      phone: '+998 91 234 56 78',
+      telegram: '@kia_k5',
+      description: 'Mukammal holat, kafolat ostida. Gaz uskunasi o\'rnatilgan.',
+      images: [
+        'https://images.unsplash.com/photo-1617469767053-d3b523a0b982?w=800&q=80',
+        'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=800&q=80'
+      ],
+      vip: false,
+      views: 890,
+      favorites: 32,
+      status: 'active',
+      seller: 'Bobur Toshmatov',
+      sellerId: 2,
+      createdAt: Date.now() - 86400000 * 5,
+      hot: false
+    },
+    {
+      id: 3,
+      brand: 'BYD',
+      model: 'Song Plus',
+      year: 2024,
+      price: 420000000,
+      priceUsd: 33200,
+      mileage: 5000,
+      engine: 0,
+      fuel: 'Elektr',
+      transmission: 'Avtomat',
+      body: 'SUV',
+      color: 'Ko\'k',
+      region: 'Samarqand',
+      city: 'Samarqand shahri',
+      phone: '+998 93 345 67 89',
+      telegram: '@byd_song',
+      description: 'Yangi elektr avtomobil. 500 km zaxira. Tez quvvatlash.',
+      images: [
+        'https://images.unsplash.com/photo-1617704548623-340376564e68?w=800&q=80',
+        'https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800&q=80'
+      ],
+      vip: true,
+      views: 2100,
+      favorites: 78,
+      status: 'active',
+      seller: 'Dilshod Rahimov',
+      sellerId: 3,
+      createdAt: Date.now() - 86400000 * 1,
+      hot: true
+    },
+    {
+      id: 4,
+      brand: 'Toyota',
+      model: 'Camry',
+      year: 2021,
+      price: 350000000,
+      priceUsd: 27600,
+      mileage: 45000,
+      engine: 2.5,
+      fuel: 'Benzin',
+      transmission: 'Avtomat',
+      body: 'Sedan',
+      color: 'Kumush',
+      region: 'Toshkent viloyati',
+      city: 'Zangiota',
+      phone: '+998 94 456 78 90',
+      telegram: '@camry_sotiladi',
+      description: 'Toza, o\'z vaqtida servis qilingan. Qo\'shimcha uskunalar bor.',
+      images: [
+        'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800&q=80',
+        'https://images.unsplash.com/photo-1550355291-bbee04a92027?w=800&q=80'
+      ],
+      vip: false,
+      views: 750,
+      favorites: 28,
+      status: 'active',
+      seller: 'Jasur Aliyev',
+      sellerId: 4,
+      createdAt: Date.now() - 86400000 * 7,
+      hot: false
+    },
+    {
+      id: 5,
+      brand: 'BMW',
+      model: 'X5',
+      year: 2020,
+      price: 850000000,
+      priceUsd: 67200,
+      mileage: 60000,
+      engine: 3.0,
+      fuel: 'Dizel',
+      transmission: 'Avtomat',
+      body: 'SUV',
+      color: 'Qora',
+      region: 'Toshkent shahri',
+      city: 'Mirobod',
+      phone: '+998 95 567 89 01',
+      telegram: '@bmw_x5',
+      description: 'To\'liq komplektatsiya, M paket, panoramic. Ideal holatda.',
+      images: [
+        'https://images.unsplash.com/photo-1556189250-72ba954cfc2b?w=800&q=80',
+        'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800&q=80'
+      ],
+      vip: true,
+      views: 3200,
+      favorites: 120,
+      status: 'active',
+      seller: 'Sardor Nazarov',
+      sellerId: 5,
+      createdAt: Date.now() - 86400000 * 3,
+      hot: true
+    },
+    {
+      id: 6,
+      brand: 'Chevrolet',
+      model: 'Cobalt',
+      year: 2022,
+      price: 155000000,
+      priceUsd: 12300,
+      mileage: 18000,
+      engine: 1.5,
+      fuel: 'Benzin',
+      transmission: 'Mexanika',
+      body: 'Sedan',
+      color: 'Oq',
+      region: 'Farg\'ona',
+      city: 'Farg\'ona shahri',
+      phone: '+998 90 678 90 12',
+      telegram: '@cobalt_uz',
+      description: 'Tejamkor, gaz uskunasi bilan. Oilaviy avtomobil.',
+      images: [
+        'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=800&q=80'
+      ],
+      vip: false,
+      views: 560,
+      favorites: 18,
+      status: 'active',
+      seller: 'Ulug\'bek Qodirov',
+      sellerId: 6,
+      createdAt: Date.now() - 86400000 * 10,
+      hot: false
+    },
+    {
+      id: 7,
+      brand: 'Hyundai',
+      model: 'Tucson',
+      year: 2023,
+      price: 410000000,
+      priceUsd: 32400,
+      mileage: 8000,
+      engine: 2.0,
+      fuel: 'Benzin',
+      transmission: 'Avtomat',
+      body: 'SUV',
+      color: 'Kulrang',
+      region: 'Buxoro',
+      city: 'Buxoro shahri',
+      phone: '+998 91 789 01 23',
+      telegram: '@tucson_hyundai',
+      description: 'Yangi, kafolat ostida. To\'liq komplektatsiya.',
+      images: [
+        'https://images.unsplash.com/photo-1633613286848-e6f43bbafb8d?w=800&q=80',
+        'https://images.unsplash.com/photo-1617531653332-bd46c24f2068?w=800&q=80'
+      ],
+      vip: false,
+      views: 980,
+      favorites: 42,
+      status: 'active',
+      seller: 'Farrux Ismoilov',
+      sellerId: 7,
+      createdAt: Date.now() - 86400000 * 4,
+      hot: false
+    },
+    {
+      id: 8,
+      brand: 'Mercedes-Benz',
+      model: 'E 200',
+      year: 2021,
+      price: 620000000,
+      priceUsd: 49000,
+      mileage: 35000,
+      engine: 2.0,
+      fuel: 'Benzin',
+      transmission: 'Avtomat',
+      body: 'Sedan',
+      color: 'Qora',
+      region: 'Toshkent shahri',
+      city: 'Mirzo Ulug\'bek',
+      phone: '+998 93 890 12 34',
+      telegram: '@mercedes_e200',
+      description: 'AMG paket, panoramic, Burmester audio. Ideal holat.',
+      images: [
+        'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&q=80',
+        'https://images.unsplash.com/photo-1617531653332-bd46c24f2068?w=800&q=80'
+      ],
+      vip: true,
+      views: 2800,
+      favorites: 95,
+      status: 'active',
+      seller: 'Aziz Karimov',
+      sellerId: 1,
+      createdAt: Date.now() - 86400000 * 6,
+      hot: true
+    }
+  ],
+
+  // ========== Foydalanuvchilar ==========
+  users: [
+    { id: 1, name: 'Aziz Karimov', phone: '+998 90 123 45 67', email: 'aziz@mail.uz', registered: Date.now() - 86400000 * 365, avatar: null },
+    { id: 2, name: 'Bobur Toshmatov', phone: '+998 91 234 56 78', email: 'bobur@mail.uz', registered: Date.now() - 86400000 * 200, avatar: null },
+    { id: 3, name: 'Dilshod Rahimov', phone: '+998 93 345 67 89', email: 'dilshod@mail.uz', registered: Date.now() - 86400000 * 150, avatar: null }
+  ]
+};
+
+// ==================== STORAGE ====================
+const Storage = {
+  get(key, fallback = null) {
+    try {
+      const data = localStorage.getItem('uzavto_' + key);
+      return data ? JSON.parse(data) : fallback;
+    } catch { return fallback; }
+  },
+  set(key, value) {
+    try { localStorage.setItem('uzavto_' + key, JSON.stringify(value)); } catch {}
+  },
+  remove(key) { localStorage.removeItem('uzavto_' + key); }
+};
+
+// ==================== STATE ====================
+const State = {
+  currentPage: 'home',
+  favorites: Storage.get('favorites', []),
+  currentUser: Storage.get('currentUser', null),
+  theme: Storage.get('theme', 'light'),
+  filters: {
+    brand: '', model: '', priceMin: '', priceMax: '', yearMin: '', yearMax: '',
+    body: '', fuel: '', transmission: '', color: '', region: '',
+    mileageMax: '', sort: 'newest'
+  },
+  searchQuery: '',
+  cars: Storage.get('customCars', null) || DB.cars,
+  messages: Storage.get('messages', [
+    { id: 1, from: 1, to: 'me', text: 'Assalomu alaykum! Malibu haqida so\'ramoqchi edim.', time: Date.now() - 3600000 * 2, read: true },
+    { id: 2, from: 'me', to: 1, text: 'Va alaykum assalom! Marhamat, qanday savolingiz bor?', time: Date.now() - 3600000 * 1.9, read: true },
+    { id: 3, from: 1, to: 'me', text: 'Narxda kelishish mumkinmi?', time: Date.now() - 3600000 * 1.5, read: false },
+    { id: 4, from: 3, to: 'me', text: 'BYD Song Plus bor, qiziqasizmi?', time: Date.now() - 3600000 * 0.5, read: false }
+  ]),
+  notifications: Storage.get('notifications', []),
+  isAdmin: true
+};
+
+// ==================== UTILS ====================
+const Utils = {
+  formatPrice(price, currency = 'som') {
+    if (currency === 'usd') return '$' + price.toLocaleString();
+    if (price >= 1000000000) return (price / 1000000000).toFixed(1) + ' mlrd so\'m';
+    if (price >= 1000000) return (price / 1000000).toFixed(0) + ' mln so\'m';
+    return price.toLocaleString() + ' so\'m';
+  },
+  formatMileage(km) {
+    return km.toLocaleString() + ' km';
+  },
+  timeAgo(timestamp) {
+    const diff = Date.now() - timestamp;
+    const mins = Math.floor(diff / 60000);
+    if (mins < 1) return 'hozir';
+    if (mins < 60) return mins + ' daqiqa oldin';
+    const hours = Math.floor(mins / 60);
+    if (hours < 24) return hours + ' soat oldin';
+    const days = Math.floor(hours / 24);
+    if (days < 30) return days + ' kun oldin';
+    const months = Math.floor(days / 30);
+    return months + ' oy oldin';
+  },
+  formatDate(timestamp) {
+    const d = new Date(timestamp);
+    return d.toLocaleDateString('uz-UZ', { day: 'numeric', month: 'short', year: 'numeric' });
+  },
+  formatPhone(phone) {
+    return phone.replace(/\s/g, '');
+  },
+  escape(str) {
+    if (!str) return '';
+    return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+};
+
+// ==================== APP ====================
+const App = {
+  init() {
+    this.applyTheme(State.theme);
+    this.updateBadges();
+    this.navigate('home');
+    this.bindEvents();
+  },
+
+  bindEvents() {
+    window.addEventListener('popstate', (e) => {
+      if (e.state && e.state.page) this.navigate(e.state.page, false);
+    });
+  },
+
+  navigate(page, pushState = true) {
+    State.currentPage = page;
+    if (pushState) history.pushState({ page }, '', '#' + page);
+
+    // Update active nav
+    document.querySelectorAll('.nav-link, .bottom-nav-item').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll(`[onclick*="navigate('${page}')"]`).forEach(el => el.classList.add('active'));
+
+    const app = document.getElementById('app');
+    app.innerHTML = '';
+
+    switch(page) {
+      case 'home': this.renderHome(app); break;
+      case 'cars': this.renderCars(app); break;
+      case 'detail': this.renderDetail(app, State.currentCarId); break;
+      case 'add': this.renderAddListing(app); break;
+      case 'favorites': this.renderFavorites(app); break;
+      case 'chat': this.renderChat(app); break;
+      case 'profile': this.renderProfile(app); break;
+      case 'admin': this.renderAdmin(app); break;
+      default: this.renderHome(app);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  },
+
+  // ========== THEME ==========
+  toggleTheme() {
+    State.theme = State.theme === 'light' ? 'dark' : 'light';
+    Storage.set('theme', State.theme);
+    this.applyTheme(State.theme);
+    Toast.show('Mavzu o\'zgartirildi: ' + (State.theme === 'dark' ? '🌙 Tungi' : '☀️ Kunduzgi'), 'success');
+  },
+
+  applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const icon = document.getElementById('themeIcon');
+    if (icon) icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  },
+
+  toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+    document.getElementById('menuOverlay').classList.toggle('active');
+  },
+
+  // ========== BADGES ==========
+  updateBadges() {
+    const favCount = State.favorites.length;
+    const favEl = document.getElementById('favCount');
+    favEl.textContent = favCount;
+    favEl.classList.toggle('hidden', favCount === 0);
+
+    const unread = State.messages.filter(m => m.to === 'me' && !m.read).length;
+    const msgEl = document.getElementById('msgCount');
+    msgEl.textContent = unread;
+    msgEl.classList.toggle('hidden', unread === 0);
+  },
+
+  // ========== FAVORITES ==========
+  toggleFavorite(carId, event) {
+    if (event) event.stopPropagation();
+    const idx = State.favorites.indexOf(carId);
+    if (idx > -1) {
+      State.favorites.splice(idx, 1);
+      Toast.show('Sevimlilardan olindi', 'warning');
+    } else {
+      State.favorites.push(carId);
+      Toast.show('❤️ Sevimlilarga qo\'shildi', 'success');
+    }
+    Storage.set('favorites', State.favorites);
+    this.updateBadges();
+
+    // Update all matching buttons
+    document.querySelectorAll(`[data-fav-id="${carId}"]`).forEach(btn => {
+      btn.classList.toggle('active', State.favorites.includes(carId));
+    });
+  },
+
+  isFavorite(carId) { return State.favorites.includes(carId); },
+
+  // ========== FILTER ==========
+  getFilteredCars() {
+    let cars = [...State.cars];
+    const f = State.filters;
+
+    if (State.searchQuery) {
+      const q = State.searchQuery.toLowerCase();
+      cars = cars.filter(c => 
+        c.brand.toLowerCase().includes(q) || 
+        c.model.toLowerCase().includes(q) ||
+        c.region.toLowerCase().includes(q)
+      );
+    }
+
+    if (f.brand) cars = cars.filter(c => c.brand === f.brand);
+    if (f.model) cars = cars.filter(c => c.model.toLowerCase().includes(f.model.toLowerCase()));
+    if (f.priceMin) cars = cars.filter(c => c.price >= +f.priceMin);
+    if (f.priceMax) cars = cars.filter(c => c.price <= +f.priceMax);
+    if (f.yearMin) cars = cars.filter(c => c.year >= +f.yearMin);
+    if (f.yearMax) cars = cars.filter(c => c.year <= +f.yearMax);
+    if (f.body) cars = cars.filter(c => c.body === f.body);
+    if (f.fuel) cars = cars.filter(c => c.fuel === f.fuel);
+    if (f.transmission) cars = cars.filter(c => c.transmission === f.transmission);
+    if (f.color) cars = cars.filter(c => c.color === f.color);
+    if (f.region) cars = cars.filter(c => c.region === f.region);
+    if (f.mileageMax) cars = cars.filter(c => c.mileage <= +f.mileageMax);
+
+    switch(f.sort) {
+      case 'price_asc': cars.sort((a,b) => a.price - b.price); break;
+      case 'price_desc': cars.sort((a,b) => b.price - a.price); break;
+      case 'oldest': cars.sort((a,b) => a.createdAt - b.createdAt); break;
+      case 'popular': cars.sort((a,b) => b.views - a.views); break;
+      default: cars.sort((a,b) => b.createdAt - a.createdAt);
+    }
+    return cars;
+  },
+
+  setFilter(key, value) {
+    State.filters[key] = value;
+    if (State.currentPage === 'cars') {
+      const grid = document.querySelector('.cars-grid');
+      const count = document.querySelector('.results-count strong');
+      if (grid) {
+        const filtered = this.getFilteredCars();
+        grid.innerHTML = filtered.length ? filtered.map(c => CarCard.render(c)).join('') : EmptyState.render('Avtomobil topilmadi', 'Filtrlarni o\'zgartirib ko\'ring');
+        if (count) count.textContent = filtered.length;
+      }
+    }
+  },
+
+  resetFilters() {
+    State.filters = { brand: '', model: '', priceMin: '', priceMax: '', yearMin: '', yearMax: '', body: '', fuel: '', transmission: '', color: '', region: '', mileageMax: '', sort: 'newest' };
+    State.searchQuery = '';
+    this.navigate('cars');
+    Toast.show('Filtrlər tozalandi', 'success');
+  },
+
+  // ========== HOME ==========
+  renderHome(container) {
+    const cars = State.cars;
+    const vipCars = cars.filter(c => c.vip).slice(0, 4);
+    const popularCars = cars.slice(0, 8);
+    const newCars = [...cars].sort((a,b) => b.createdAt - a.createdAt).slice(0, 4);
+    const cheapCars = [...cars].sort((a,b) => a.price - b.price).slice(0, 4);
+
+    container.innerHTML = `
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <i class="fas fa-shield-alt"></i>
+            O'zbekistondagi №1 avtomobil platformasi
+          </div>
+          <h1>O'zingizga mos avtomobilni toping</h1>
+          <p>Minglab avtomobillar orasidan eng yaxshisini tanlang. Sotib oling, soting yoki almashtiring.</p>
+
+          <div class="search-box">
+            <div class="search-tabs">
+              <button class="search-tab active">Avtomobil qidirish</button>
+            </div>
+            <div class="search-grid">
+              <div class="search-field">
+                <label>Marka</label>
+                <select id="searchBrand">
+                  <option value="">Barcha markalar</option>
+                  ${DB.brands.map(b => `<option value="${b.name}">${b.name}</option>`).join('')}
+                </select>
+              </div>
+              <div class="search-field">
+                <label>Model</label>
+                <input type="text" id="searchModel" placeholder="Masalan: Malibu">
+              </div>
+              <div class="search-field">
+                <label>Narx oralig'i (so'm)</label>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+                  <input type="number" id="searchPriceMin" placeholder="dan">
+                  <input type="number" id="searchPriceMax" placeholder="gacha">
+                </div>
+              </div>
+              <div class="search-field">
+                <label>Viloyat</label>
+                <select id="searchRegion">
+                  <option value="">Barcha viloyatlar</option>
+                  ${DB.regions.map(r => `<option value="${r}">${r}</option>`).join('')}
+                </select>
+              </div>
+              <button class="search-btn" onclick="App.doSearch()">
+                <i class="fas fa-search"></i> Qidirish
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATS -->
+      <div class="stats-bar">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:linear-gradient(135deg,#0A84FF,#00C6FF)"><i class="fas fa-car"></i></div>
+          <div class="stat-value">10,000+</div>
+          <div class="stat-label">Avtomobil</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:linear-gradient(135deg,#10B981,#059669)"><i class="fas fa-users"></i></div>
+          <div class="stat-value">5,000+</div>
+          <div class="stat-label">Foydalanuvchi</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:linear-gradient(135deg,#F59E0B,#D97706)"><i class="fas fa-tag"></i></div>
+          <div class="stat-value">20+</div>
+          <div class="stat-label">Brend</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:linear-gradient(135deg,#EF4444,#DC2626)"><i class="fas fa-plus-circle"></i></div>
+          <div class="stat-value">100+</div>
+          <div class="stat-label">Yangi e'lon</div>
+        </div>
+      </div>
+
+      <!-- VIP E'LONLAR -->
+      ${vipCars.length ? `
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title"><span class="emoji">⭐</span> VIP e'lonlar</h2>
+          <a class="section-link" onclick="App.setFilter('brand',''); App.navigate('cars')">Barchasi <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="cars-grid">${vipCars.map(c => CarCard.render(c)).join('')}</div>
+      </section>` : ''}
+
+      <!-- MASHHUR E'LONLAR -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title"><span class="emoji">🔥</span> Mashhur e'lonlar</h2>
+          <a class="section-link" onclick="App.navigate('cars')">Barchasi <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="cars-grid">${popularCars.map(c => CarCard.render(c)).join('')}</div>
+      </section>
+
+      <!-- YANGI QO'SHILGANLAR -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title"><span class="emoji">🚗</span> Yangi qo'shilgan avtomobillar</h2>
+          <a class="section-link" onclick="App.navigate('cars')">Barchasi <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="cars-grid">${newCars.map(c => CarCard.render(c)).join('')}</div>
+      </section>
+
+      <!-- ARZON AVTOMOBILLAR -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title"><span class="emoji">💰</span> Arzon avtomobillar</h2>
+          <a class="section-link" onclick="App.navigate('cars')">Barchasi <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="cars-grid">${cheapCars.map(c => CarCard.render(c)).join('')}</div>
+      </section>
+
+      <!-- MASHHUR BRENDLAR -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title"><span class="emoji">🏆</span> Mashhur brendlar</h2>
+        </div>
+        <div class="brands-grid">
+          ${DB.brands.slice(0, 8).map(b => `
+            <div class="brand-card" onclick="App.setFilter('brand','${b.name}'); App.navigate('cars')">
+              <div class="brand-logo">${b.logo}</div>
+              <div class="brand-name">${b.name}</div>
+              <div class="brand-count">${b.count}+ e'lon</div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <!-- VILOYATLAR -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title"><span class="emoji">📍</span> Viloyatlar bo'yicha</h2>
+        </div>
+        <div class="brands-grid">
+          ${DB.regions.slice(0, 8).map(r => {
+            const count = State.cars.filter(c => c.region === r).length;
+            return `
+              <div class="brand-card" onclick="App.setFilter('region','${r}'); App.navigate('cars')">
+                <div class="brand-logo" style="font-size:24px"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="brand-name">${r}</div>
+                <div class="brand-count">${count}+ e'lon</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </section>
+    `;
+
+    // Add animation delays
+    document.querySelectorAll('.car-card').forEach((card, i) => {
+      card.style.animationDelay = (i * 0.05) + 's';
+    });
+  },
+
+  doSearch() {
+    State.filters.brand = document.getElementById('searchBrand').value;
+    State.filters.model = document.getElementById('searchModel').value;
+    State.filters.priceMin = document.getElementById('searchPriceMin').value;
+    State.filters.priceMax = document.getElementById('searchPriceMax').value;
+    State.filters.region = document.getElementById('searchRegion').value;
+    this.navigate('cars');
+  },
+
+  // ========== CARS PAGE ==========
+  renderCars(container) {
+    const filtered = this.getFilteredCars();
+
+    container.innerHTML = `
+      <div class="page-header">
+        <div class="page-header-inner">
+          <div>
+            <h1 class="page-title">Avtomobillar</h1>
+            <p class="page-subtitle">Barcha e'lonlar: ${State.cars.length} ta</p>
+          </div>
+        </div>
+      </div>
+      <div class="cars-layout">
+        <aside class="filters-panel">
+          <div class="filter-header">
+            <h3><i class="fas fa-filter"></i> Filtrlar</h3>
+            <span class="filter-clear" onclick="App.resetFilters()">Tozalash</span>
+          </div>
+
+          <div class="filter-group">
+            <label>Marka</label>
+            <select onchange="App.setFilter('brand', this.value)">
+              <option value="">Barchasi</option>
+              ${DB.brands.map(b => `<option value="${b.name}" ${State.filters.brand===b.name?'selected':''}>${b.name}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label>Model</label>
+            <input type="text" placeholder="Masalan: Malibu" value="${Utils.escape(State.filters.model)}"
+              oninput="App.setFilter('model', this.value)">
+          </div>
+
+          <div class="filter-group">
+            <label>Narx (so'm)</label>
+            <div class="range-inputs">
+              <input type="number" placeholder="dan" value="${State.filters.priceMin}"
+                oninput="App.setFilter('priceMin', this.value)">
+              <input type="number" placeholder="gacha" value="${State.filters.priceMax}"
+                oninput="App.setFilter('priceMax', this.value)">
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>Ishlab chiqarilgan yil</label>
+            <div class="range-inputs">
+              <input type="number" placeholder="dan" value="${State.filters.yearMin}"
+                oninput="App.setFilter('yearMin', this.value)">
+              <input type="number" placeholder="gacha" value="${State.filters.yearMax}"
+                oninput="App.setFilter('yearMax', this.value)">
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>Kuzov turi</label>
+            <select onchange="App.setFilter('body', this.value)">
+              <option value="">Barchasi</option>
+              ${DB.bodyTypes.map(b => `<option value="${b}" ${State.filters.body===b?'selected':''}>${b}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label>Yoqilg'i turi</label>
+            <select onchange="App.setFilter('fuel', this.value)">
+              <option value="">Barchasi</option>
+              ${DB.fuelTypes.map(f => `<option value="${f}" ${State.filters.fuel===f?'selected':''}>${f}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label>Uzatma</label>
+            <select onchange="App.setFilter('transmission', this.value)">
+              <option value="">Barchasi</option>
+              ${DB.transmissions.map(t => `<option value="${t}" ${State.filters.transmission===t?'selected':''}>${t}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label>Rang</label>
+            <select onchange="App.setFilter('color', this.value)">
+              <option value="">Barchasi</option>
+              ${DB.colors.map(c => `<option value="${c}" ${State.filters.color===c?'selected':''}>${c}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label>Viloyat</label>
+            <select onchange="App.setFilter('region', this.value)">
+              <option value="">Barchasi</option>
+              ${DB.regions.map(r => `<option value="${r}" ${State.filters.region===r?'selected':''}>${r}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label>Maks. yurgan masofa (km)</label>
+            <input type="number" placeholder="Masalan: 100000" value="${State.filters.mileageMax}"
+              oninput="App.setFilter('mileageMax', this.value)">
+          </div>
+        </aside>
+
+        <div>
+          <div class="results-header">
+            <div class="results-count">Topildi: <strong>${filtered.length}</strong> ta avtomobil</div>
+            <select class="sort-select" onchange="App.setFilter('sort', this.value)">
+              <option value="newest" ${State.filters.sort==='newest'?'selected':''}>Yangi e'lonlar</option>
+              <option value="oldest" ${State.filters.sort==='oldest'?'selected':''}>Eski e'lonlar</option>
+              <option value="price_asc" ${State.filters.sort==='price_asc'?'selected':''}>Arzon → qimmat</option>
+              <option value="price_desc" ${State.filters.sort==='price_desc'?'selected':''}>Qimmat → arzon</option>
+              <option value="popular" ${State.filters.sort==='popular'?'selected':''}>Eng ko'p ko'rilgan</option>
+            </select>
+          </div>
+          <div class="cars-grid">
+            ${filtered.length ? filtered.map(c => CarCard.render(c)).join('') : EmptyState.render('Avtomobil topilmadi', 'Filtrlarni o\'zgartirib ko\'ring')}
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  // ========== CAR DETAIL ==========
+  openCar(id) {
+    State.currentCarId = id;
+    const car = State.cars.find(c => c.id === id);
+    if (car) {
+      car.views = (car.views || 0) + 1;
+      this.navigate('detail');
+    }
+  },
+
+  renderDetail(container, carId) {
+    const car = State.cars.find(c => c.id === carId);
+    if (!car) { container.innerHTML = EmptyState.render('Avtomobil topilmadi'); return; }
+
+    const isFav = this.isFavorite(car.id);
+    const similar = State.cars.filter(c => c.brand === car.brand && c.id !== car.id).slice(0, 3);
+
+    container.innerHTML = `
+      <div class="detail-layout">
+        <div>
+          <div class="gallery">
+            <div class="gallery-main">
+              <img src="${car.images[0]}" alt="${car.brand} ${car.model}" id="mainImage">
+            </div>
+            ${car.images.length > 1 ? `
+            <div class="gallery-thumbs">
+              ${car.images.map((img, i) => `
+                <div class="gallery-thumb ${i===0?'active':''}" onclick="App.changeImage('${img}', this)">
+                  <img src="${img}" alt="">
+                </div>
+              `).join('')}
+            </div>` : ''}
+          </div>
+
+          <div class="detail-info">
+            <h2>${car.brand} ${car.model}, ${car.year}</h2>
+            <p style="color:var(--gray);font-size:14px">
+              <i class="fas fa-eye"></i> ${car.views} ko'rishlar · 
+              <i class="fas fa-heart"></i> ${car.favorites || 0} sevimlilar · 
+              ${Utils.timeAgo(car.createdAt)}
+            </p>
+
+            <div class="detail-specs">
+              <div class="detail-spec">
+                <i class="fas fa-calendar"></i>
+                <div><div class="detail-spec-label">Yil</div><div class="detail-spec-value">${car.year}</div></div>
+              </div>
+              <div class="detail-spec">
+                <i class="fas fa-tachometer-alt"></i>
+                <div><div class="detail-spec-label">Yurgan masofa</div><div class="detail-spec-value">${Utils.formatMileage(car.mileage)}</div></div>
+              </div>
+              <div class="detail-spec">
+                <i class="fas fa-gas-pump"></i>
+                <div><div class="detail-spec-label">Yoqilg'i</div><div class="detail-spec-value">${car.fuel}</div></div>
+              </div>
+              <div class="detail-spec">
+                <i class="fas fa-cogs"></i>
+                <div><div class="detail-spec-label">Uzatma</div><div class="detail-spec-value">${car.transmission}</div></div>
+              </div>
+              <div class="detail-spec">
+                <i class="fas fa-car-side"></i>
+                <div><div class="detail-spec-label">Kuzov</div><div class="detail-spec-value">${car.body}</div></div>
+              </div>
+              <div class="detail-spec">
+                <i class="fas fa-palette"></i>
+                <div><div class="detail-spec-label">Rang</div><div class="detail-spec-value">${car.color}</div></div>
+              </div>
+              <div class="detail-spec">
+                <i class="fas fa-tachometer-alt"></i>
+                <div><div class="detail-spec-label">Motor</div><div class="detail-spec-value">${car.engine} L</div></div>
+              </div>
+              <div class="detail-spec">
+                <i class="fas fa-map-marker-alt"></i>
+                <div><div class="detail-spec-label">Joylashuv</div><div class="detail-spec-value">${car.region}</div></div>
+              </div>
+            </div>
+
+            <h3 style="margin:20px 0 12px;font-size:16px">Tavsif</h3>
+            <p style="color:var(--gray);line-height:1.7">${Utils.escape(car.description)}</p>
+
+            <div style="margin-top:24px;padding:20px;background:var(--gray-light);border-radius:var(--radius)">
+              <h3 style="font-size:16px;margin-bottom:12px"><i class="fas fa-map-marker-alt" style="color:var(--primary)"></i> Joylashuv</h3>
+              <div style="background:linear-gradient(135deg,#E5E7EB,#D1D5DB);height:180px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;color:var(--gray)">
+                <div style="text-align:center">
+                  <i class="fas fa-map-marked-alt" style="font-size:36px;margin-bottom:8px;display:block"></i>
+                  <strong>${car.region}, ${car.city}</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          ${similar.length ? `
+          <div style="margin-top:24px">
+            <h3 style="margin-bottom:16px;font-size:18px">O'xshash avtomobillar</h3>
+            <div class="cars-grid">${similar.map(c => CarCard.render(c)).join('')}</div>
+          </div>` : ''}
+        </div>
+
+        <aside>
+          <div class="sidebar-card">
+            <div class="sidebar-price">${Utils.formatPrice(car.price)}</div>
+            <div class="sidebar-price-sub">≈ ${Utils.formatPrice(car.priceUsd, 'usd')}</div>
+
+            <div class="seller-info">
+              <div class="seller-avatar">${(car.seller||'A')[0]}</div>
+              <div>
+                <div class="seller-name">${Utils.escape(car.seller || 'Sotuvchi')}</div>
+                <div class="seller-status">Onlayn</div>
+              </div>
+            </div>
+
+            <div class="action-buttons">
+              <a class="btn btn-primary" href="tel:${Utils.formatPhone(car.phone)}">
+                <i class="fas fa-phone"></i> ${car.phone}
+              </a>
+              <button class="btn btn-success" onclick="App.navigate('chat')">
+                <i class="fas fa-comment"></i> Xabar yozish
+              </button>
+              <div class="action-row">
+                <button class="btn btn-outline fav-btn-detail ${isFav?'active':''}" data-fav-id="${car.id}"
+                  onclick="App.toggleFavorite(${car.id}, event)" style="border-color:${isFav?'var(--danger)':'var(--border)'};color:${isFav?'var(--danger)':''}">
+                  <i class="fas fa-heart"></i> ${isFav?'Saqlangan':'Saqlash'}
+                </button>
+                <button class="btn btn-outline" onclick="Toast.show('Havola nusxalandi','success')">
+                  <i class="fas fa-share"></i> Ulashish
+                </button>
+                <button class="btn btn-outline" onclick="Toast.show('Shikoyat yuborildi','warning')">
+                  <i class="fas fa-flag"></i> Shikoyat
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-card">
+            <h3 style="font-size:16px;margin-bottom:12px"><i class="fas fa-info-circle" style="color:var(--primary)"></i> Xavfsizlik maslahatlari</h3>
+            <ul style="list-style:none;font-size:13px;color:var(--gray);line-height:1.8">
+              <li>✓ Avtomobilni shaxsan ko'ring</li>
+              <li>✓ Hujjatlarni tekshiring</li>
+              <li>✓ Oldindan to'lov qilmang</li>
+              <li>✓ Narxni bozorda solishtiring</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    `;
+  },
+
+  changeImage(src, el) {
+    document.getElementById('mainImage').src = src;
+    document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+  },
+
+  // ========== ADD LISTING ==========
+  renderAddListing(container) {
+    if (!State.currentUser) {
+      container.innerHTML = `
+        <div style="max-width:500px;margin:80px auto;padding:40px;background:var(--white);border-radius:var(--radius-lg);text-align:center;border:1px solid var(--border)">
+          <i class="fas fa-lock" style="font-size:48px;color:var(--primary);margin-bottom:20px"></i>
+          <h2 style="margin-bottom:12px">E'lon berish uchun kiring</h2>
+          <p style="color:var(--gray);margin-bottom:24px">E'lon joylashtirish uchun tizimga kirishingiz kerak</p>
+          <button class="btn btn-primary" onclick="App.loginDemo()">
+            <i class="fas fa-sign-in-alt"></i> Demo sifatida kirish
+          </button>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = `
+      <div class="page-header">
+        <div class="page-header-inner">
+          <div>
+            <h1 class="page-title">➕ Yangi e'lon berish</h1>
+            <p class="page-subtitle">Avtomobil ma'lumotlarini to'ldiring</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="max-width:900px;margin:24px auto;padding:0 24px">
+        <form id="listingForm" onsubmit="App.submitListing(event)" style="background:var(--white);padding:32px;border-radius:var(--radius);border:1px solid var(--border)">
+          <div class="form-grid">
+            <div class="form-section-title"><i class="fas fa-car"></i> Avtomobil ma'lumotlari</div>
+
+            <div class="form-group">
+              <label>Marka <span class="required">*</span></label>
+              <select name="brand" required>
+                <option value="">Tanlang</option>
+                ${DB.brands.map(b => `<option value="${b.name}">${b.name}</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Model <span class="required">*</span></label>
+              <input type="text" name="model" required placeholder="Masalan: Malibu 2">
+            </div>
+
+            <div class="form-group">
+              <label>Ishlab chiqarilgan yil <span class="required">*</span></label>
+              <input type="number" name="year" required min="1990" max="2025" placeholder="2023">
+            </div>
+
+            <div class="form-group">
+              <label>Narx (so'm) <span class="required">*</span></label>
+              <input type="number" name="price" required placeholder="350000000">
+            </div>
+
+            <div class="form-group">
+              <label>Yurgan masofa (km) <span class="required">*</span></label>
+              <input type="number" name="mileage" required placeholder="50000">
+            </div>
+
+            <div class="form-group">
+              <label>Motor hajmi (L)</label>
+              <input type="number" name="engine" step="0.1" placeholder="2.0">
+            </div>
+
+            <div class="form-group">
+              <label>Yoqilg'i turi <span class="required">*</span></label>
+              <select name="fuel" required>
+                <option value="">Tanlang</option>
+                ${DB.fuelTypes.map(f => `<option value="${f}">${f}</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Uzatma <span class="required">*</span></label>
+              <select name="transmission" required>
+                <option value="">Tanlang</option>
+                ${DB.transmissions.map(t => `<option value="${t}">${t}</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Kuzov turi</label>
+              <select name="body">
+                <option value="">Tanlang</option>
+                ${DB.bodyTypes.map(b => `<option value="${b}">${b}</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Rang</label>
+              <select name="color">
+                <option value="">Tanlang</option>
+                ${DB.colors.map(c => `<option value="${c}">${c}</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="form-section-title"><i class="fas fa-map-marker-alt"></i> Joylashuv va aloqa</div>
+
+            <div class="form-group">
+              <label>Viloyat <span class="required">*</span></label>
+              <select name="region" required>
+                <option value="">Tanlang</option>
+                ${DB.regions.map(r => `<option value="${r}">${r}</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Shahar/Tuman</label>
+              <input type="text" name="city" placeholder="Masalan: Chilonzor">
+            </div>
+
+            <div class="form-group">
+              <label>Telefon raqam <span class="required">*</span></label>
+              <input type="tel" name="phone" required placeholder="+998 90 123 45 67">
+            </div>
+
+            <div class="form-group">
+              <label>Telegram (ixtiyoriy)</label>
+              <input type="text" name="telegram" placeholder="@username">
+            </div>
+
+            <div class="form-section-title"><i class="fas fa-images"></i> Rasmlar</div>
+
+            <div class="image-upload" id="imageUpload" onclick="document.getElementById('imageInput').click()"
+              ondragover="event.preventDefault(); this.classList.add('dragover')"
+              ondragleave="this.classList.remove('dragover')"
+              ondrop="App.handleDrop(event)">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <p><strong>Rasmlarni yuklang</strong> yoki bu yerga tashlang</p>
+              <p style="font-size:12px;margin-top:4px">JPG, PNG · Maks 10 ta rasm</p>
+            </div>
+            <input type="file" id="imageInput" multiple accept="image/*" style="display:none" onchange="App.handleFiles(this.files)">
+            <div class="image-preview" id="imagePreview"></div>
+
+            <div class="form-section-title"><i class="fas fa-align-left"></i> Qo'shimcha</div>
+
+            <div class="form-group full">
+              <label>Tavsif</label>
+              <textarea name="description" placeholder="Avtomobil haqida batafsil ma'lumot..."></textarea>
+            </div>
+
+            <div class="form-group full" style="display:flex;gap:12px;margin-top:16px">
+              <button type="submit" class="btn btn-primary" style="flex:1;padding:16px;justify-content:center;font-size:15px">
+                <i class="fas fa-check"></i> E'lonni joylashtirish
+              </button>
+              <button type="button" class="btn btn-outline" onclick="App.navigate('home')" style="padding:16px 24px">
+                Bekor qilish
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    `;
+  },
+
+  uploadedImages: [],
+
+  handleFiles(files) {
+    Array.from(files).slice(0, 10).forEach(file => {
+      if (!file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        App.uploadedImages.push(e.target.result);
+        App.renderImagePreviews();
+      };
+      reader.readAsDataURL(file);
+    });
+  },
+
+  handleDrop(event) {
+    event.preventDefault();
+    document.getElementById('imageUpload').classList.remove('dragover');
+    this.handleFiles(event.dataTransfer.files);
+  },
+
+  renderImagePreviews() {
+    const preview = document.getElementById('imagePreview');
+    if (!preview) return;
+    preview.innerHTML = this.uploadedImages.map((img, i) => `
+      <div class="preview-item">
+        <img src="${img}" alt="">
+        ${i === 0 ? '<span class="preview-main">Asosiy</span>' : ''}
+        <button type="button" class="preview-remove" onclick="App.removeImage(${i})">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    `).join('');
+  },
+
+  removeImage(i) {
+    this.uploadedImages.splice(i, 1);
+    this.renderImagePreviews();
+  },
+
+  submitListing(e) {
+    e.preventDefault();
+    const form = e.target;
+    const data = Object.fromEntries(new FormData(form));
+
+    if (this.uploadedImages.length === 0) {
+      Toast.show('Kamida 1 ta rasm yuklang', 'error');
+      return;
+    }
+
+    const newCar = {
+      id: Date.now(),
+      brand: data.brand,
+      model: data.model,
+      year: +data.year,
+      price: +data.price,
+      priceUsd: Math.round(+data.price / 12600),
+      mileage: +data.mileage,
+      engine: +data.engine || 0,
+      fuel: data.fuel,
+      transmission: data.transmission,
+      body: data.body || 'Sedan',
+      color: data.color || 'Boshqa',
+      region: data.region,
+      city: data.city || '',
+      phone: data.phone,
+      telegram: data.telegram || '',
+      description: data.description || '',
+      images: [...this.uploadedImages],
+      vip: false,
+      views: 0,
+      favorites: 0,
+      status: 'pending',
+      seller: State.currentUser?.name || 'Foydalanuvchi',
+      sellerId: State.currentUser?.id || 1,
+      createdAt: Date.now(),
+      hot: false
+    };
+
+    State.cars.unshift(newCar);
+    Storage.set('customCars', State.cars);
+    this.uploadedImages = [];
+    Toast.show('✅ E\'lon muvaffaqiyatli joylashtirildi!', 'success');
+    setTimeout(() => this.openCar(newCar.id), 500);
+  },
+
+  // ========== FAVORITES ==========
+  renderFavorites(container) {
+    const favCars = State.cars.filter(c => State.favorites.includes(c.id));
+
+    container.innerHTML = `
+      <div class="page-header">
+        <div class="page-header-inner">
+          <div>
+            <h1 class="page-title">❤️ Sevimlilar</h1>
+            <p class="page-subtitle">${favCars.length} ta saqlangan avtomobil</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" style="margin-top:24px">
+        ${favCars.length ? 
+          `<div class="cars-grid">${favCars.map(c => CarCard.render(c)).join('')}</div>` :
+          EmptyState.render('Sevimlilar ro\'yxati bo\'sh', 'Yoqqan avtomobillaringizni ❤️ belgisi bilan saqlang')}
+      </div>
+    `;
+  },
+
+  // ========== CHAT ==========
+  renderChat(container) {
+    const conversations = [
+      { id: 1, name: 'Aziz Karimov', car: 'Chevrolet Malibu 2', last: 'Narxda kelishish mumkinmi?', online: true },
+      { id: 3, name: 'Dilshod Rahimov', car: 'BYD Song Plus', last: 'BYD Song Plus bor, qiziqasizmi?', online: true },
+      { id: 5, name: 'Sardor Nazarov', car: 'BMW X5', last: 'Rahmat!', online: false }
+    ];
+
+    container.innerHTML = `
+      <div class="page-header">
+        <div class="page-header-inner">
+          <div>
+            <h1 class="page-title">💬 Xabarlar</h1>
+            <p class="page-subtitle">Sotuvchilar bilan muloqot</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-layout">
+        <div class="chat-list">
+          ${conversations.map(c => `
+            <div class="chat-item active" onclick="App.openChat(${c.id}, '${Utils.escape(c.name)}', '${Utils.escape(c.car)}')">
+              <div class="chat-avatar">${c.name[0]}</div>
+              <div class="chat-preview">
+                <div class="chat-name">${c.name}</div>
+                <div class="chat-last">${c.last}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="chat-window" id="chatWindow">
+          <div class="chat-header">
+            <div class="chat-avatar">A</div>
+            <div style="flex:1">
+              <div style="font-weight:700">Aziz Karimov</div>
+              <div style="font-size:12px;color:var(--success)">● Onlayn</div>
+            </div>
+          </div>
+          <div class="chat-messages" id="chatMessages">
+            ${State.messages.map(m => `
+              <div class="message ${m.from === 'me' ? 'sent' : 'received'}">
+                ${Utils.escape(m.text)}
+                <span class="message-time">${new Date(m.time).toLocaleTimeString('uz-UZ', {hour:'2-digit',minute:'2-digit'})}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Xabar yozing..." onkeypress="if(event.key==='Enter') App.sendMessage()">
+            <button class="chat-send" onclick="App.sendMessage()">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  sendMessage() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+
+    State.messages.push({
+      id: Date.now(),
+      from: 'me',
+      to: 1,
+      text: text,
+      time: Date.now(),
+      read: true
+    });
+    Storage.set('messages', State.messages);
+
+    const container = document.getElementById('chatMessages');
+    const msg = document.createElement('div');
+    msg.className = 'message sent';
+    msg.innerHTML = `${Utils.escape(text)}<span class="message-time">${new Date().toLocaleTimeString('uz-UZ', {hour:'2-digit',minute:'2-digit'})}</span>`;
+    container.appendChild(msg);
+    container.scrollTop = container.scrollHeight;
+    input.value = '';
+
+    // Auto-reply
+    setTimeout(() => {
+      const reply = document.createElement('div');
+      reply.className = 'message received';
+      reply.innerHTML = `Rahmat, savolingiz uchun! <span class="message-time">${new Date().toLocaleTimeString('uz-UZ', {hour:'2-digit',minute:'2-digit'})}</span>`;
+      container.appendChild(reply);
+      container.scrollTop = container.scrollHeight;
+      Toast.show('Yangi xabar keldi!', 'success');
+    }, 1500);
+  },
+
+  // ========== PROFILE ==========
+  renderProfile(container) {
+    const user = State.currentUser || { name: 'Mehmon Foydalanuvchi', phone: '+998 90 000 00 00', email: 'demo@uzavto.uz' };
+    const userCars = State.cars.filter(c => c.sellerId === user.id || c.seller === user.name);
+
+    container.innerHTML = `
+      <div class="profile-header">
+        <div class="profile-header-inner">
+          <div class="profile-avatar-lg">${user.name[0]}</div>
+          <div class="profile-info">
+            <h1>${Utils.escape(user.name)}</h1>
+            <p><i class="fas fa-phone"></i> ${user.phone}</p>
+            <p><i class="fas fa-calendar"></i> Ro'yxatdan o'tgan: ${Utils.formatDate(user.registered || Date.now())}</p>
+            <div class="profile-stats">
+              <div class="profile-stat">
+                <div class="profile-stat-value">${userCars.filter(c=>c.status==='active').length}</div>
+                <div class="profile-stat-label">Aktiv e'lonlar</div>
+              </div>
+              <div class="profile-stat">
+                <div class="profile-stat-value">${State.favorites.length}</div>
+                <div class="profile-stat-label">Sevimlilar</div>
+              </div>
+              <div class="profile-stat">
+                <div class="profile-stat-value">${State.messages.length}</div>
+                <div class="profile-stat-label">Xabarlar</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" style="margin-top:24px">
+        <div class="tabs">
+          <button class="tab active" onclick="App.switchProfileTab(this, 'my-cars')">Mening e'lonlarim</button>
+          <button class="tab" onclick="App.switchProfileTab(this, 'favorites')">Sevimlilar</button>
+          <button class="tab" onclick="App.switchProfileTab(this, 'stats')">Statistika</button>
+        </div>
+
+        <div id="profileTabContent">
+          ${userCars.length ? `
+            <div class="cars-grid">${userCars.map(c => CarCard.render(c)).join('')}</div>
+          ` : EmptyState.render('Sizda hali e\'lonlar yo\'q', 'Birinchi e\'loningizni joylashtiring', 'add')}
+        </div>
+      </div>
+    `;
+  },
+
+  switchProfileTab(el, tab) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+
+    const content = document.getElementById('profileTabContent');
+    const user = State.currentUser || { name: 'Mehmon Foydalanuvchi' };
+
+    if (tab === 'favorites') {
+      const favCars = State.cars.filter(c => State.favorites.includes(c.id));
+      content.innerHTML = favCars.length ? 
+        `<div class="cars-grid">${favCars.map(c => CarCard.render(c)).join('')}</div>` :
+        EmptyState.render('Sevimlilar bo\'sh');
+    } else if (tab === 'stats') {
+      const userCars = State.cars.filter(c => c.seller === user.name);
+      content.innerHTML = `
+        <div class="admin-stats">
+          <div class="admin-stat">
+            <div class="admin-stat-icon" style="background:linear-gradient(135deg,#0A84FF,#00C6FF)"><i class="fas fa-eye"></i></div>
+            <div><div class="admin-stat-value">${userCars.reduce((s,c)=>s+(c.views||0),0)}</div><div class="admin-stat-label">Ko'rishlar</div></div>
+          </div>
+          <div class="admin-stat">
+            <div class="admin-stat-icon" style="background:linear-gradient(135deg,#EF4444,#DC2626)"><i class="fas fa-heart"></i></div>
+            <div><div class="admin-stat-value">${userCars.reduce((s,c)=>s+(c.favorites||0),0)}</div><div class="admin-stat-label">Sevimlilar</div></div>
+          </div>
+          <div class="admin-stat">
+            <div class="admin-stat-icon" style="background:linear-gradient(135deg,#10B981,#059669)"><i class="fas fa-comment"></i></div>
+            <div><div class="admin-stat-value">${State.messages.length}</div><div class="admin-stat-label">Xabarlar</div></div>
+          </div>
+          <div class="admin-stat">
+            <div class="admin-stat-icon" style="background:linear-gradient(135deg,#F59E0B,#D97706)"><i class="fas fa-phone"></i></div>
+            <div><div class="admin-stat-value">${Math.floor(Math.random()*50)+10}</div><div class="admin-stat-label">Aloqa</div></div>
+          </div>
+        </div>
+      `;
+    } else {
+      const userCars = State.cars.filter(c => c.seller === user.name);
+      content.innerHTML = userCars.length ? 
+        `<div class="cars-grid">${userCars.map(c => CarCard.render(c)).join('')}</div>` :
+        EmptyState.render('E\'lonlar yo\'q');
+    }
+  },
+
+  loginDemo() {
+    State.currentUser = { id: 1, name: 'Aziz Karimov', phone: '+998 90 123 45 67', email: 'aziz@mail.uz', registered: Date.now() - 86400000 * 365 };
+    Storage.set('currentUser', State.currentUser);
+    Toast.show('Tizimga kirdingiz!', 'success');
+    this.navigate('add');
+  },
+
+  // ========== ADMIN ==========
+  renderAdmin(container) {
+    const cars = State.cars;
+    const stats = {
+      users: DB.users.length,
+      total: cars.length,
+      active: cars.filter(c => c.status === 'active').length,
+      pending: cars.filter(c => c.status === 'pending').length,
+      sold: cars.filter(c => c.status === 'sold').length,
+      vip: cars.filter(c => c.vip).length,
+      today: cars.filter(c => Date.now() - c.createdAt < 86400000).length,
+      views: cars.reduce((s,c) => s + (c.views || 0), 0)
+    };
+
+    container.innerHTML = `
+      <div class="page-header">
+        <div class="page-header-inner">
+          <div>
+            <h1 class="page-title">🛡️ Admin Panel</h1>
+            <p class="page-subtitle">Platforma boshqaruvi</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" style="margin-top:24px">
+        <div class="admin-stats">
+          <div class="admin-stat">
+            <div class="admin-stat-icon" style="background:linear-gradient(135deg,#0A84FF,#00C6FF)"><i class="fas fa-users"></i></div>
+            <div><div class="admin-stat-value">${stats.users}</div><div class="admin-stat-label">Foydalanuvchilar</div></div>
+          </div>
+          <div class="admin-stat">
+            <div class="admin-stat-icon" style="background:linear-gradient(135deg,#10B981,#059669)"><i class="fas fa-car"></i></div>
+            <div><div class="admin-stat-value">${stats.total}</div><div class="admin-stat-label">Jami e'lonlar</div></div>
+          </div>
+          <div class="admin-stat">
+            <div class="admin-stat-icon" style="background:linear-gradient(135deg,#F59E0B,#D97706)"><i class="fas fa-check-circle"></i></div>
+            <div><div class="admin-stat-value">${stats.active}</div><div class="admin-stat-label">Aktiv</div></div>
+          </div>
+          <div class="admin-stat">
+            <div class="admin-stat-icon" style="background:linear-gradient(135deg,#EF4444,#DC2626)"><i class="fas fa-crown"></i></div>
+            <div><div class="admin-stat-value">${stats.vip}</div><div class="admin-stat-label">VIP</div></div>
+          </div>
+          <div class="admin-stat">
+            <div class="admin-stat-icon" style="background:linear-gradient(135deg,#8B5CF6,#7C3AED)"><i class="fas fa-clock"></i></div>
+            <div><div class="admin-stat-value">${stats.pending}</div><div class="admin-stat-label">Kutayotgan</div></div>
+          </div>
+          <div class="admin-stat">
+            <div class="admin-stat-icon" style="background:linear-gradient(135deg,#06B6D4,#0891B2)"><i class="fas fa-plus-circle"></i></div>
+            <div><div class="admin-stat-value">${stats.today}</div><div class="admin-stat-label">Bugun</div></div>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" onclick="App.switchAdminTab(this, 'listings')">E'lonlar</button>
+          <button class="tab" onclick="App.switchAdminTab(this, 'users')">Foydalanuvchilar</button>
+          <button class="tab" onclick="App.switchAdminTab(this, 'brands')">Brendlar</button>
+        </div>
+
+        <div id="adminTabContent">
+          ${this.renderAdminListings()}
+        </div>
+      </div>
+    `;
+  },
+
+  renderAdminListings() {
+    return `
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Avtomobil</th>
+            <th>Narx</th>
+            <th>Sotuvchi</th>
+            <th>Status</th>
+            <th>VIP</th>
+            <th>Ko'rishlar</th>
+            <th>Amallar</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${State.cars.slice(0, 20).map(c => `
+            <tr>
+              <td>#${c.id.toString().slice(-4)}</td>
+              <td><strong>${c.brand} ${c.model}</strong><br><small style="color:var(--gray)">${c.year} · ${Utils.formatMileage(c.mileage)}</small></td>
+              <td>${Utils.formatPrice(c.price)}</td>
+              <td>${Utils.escape(c.seller)}</td>
+              <td><span class="status-badge status-${c.status || 'active'}">${(c.status||'active').toUpperCase()}</span></td>
+              <td>${c.vip ? '👑' : '—'}</td>
+              <td>${c.views || 0}</td>
+              <td>
+                <button class="btn btn-ghost" onclick="App.openCar(${c.id})" title="Ko'rish" style="padding:6px 10px"><i class="fas fa-eye"></i></button>
+                <button class="btn btn-ghost" onclick="App.adminToggleVip(${c.id})" title="VIP" style="padding:6px 10px;color:#FFB800"><i class="fas fa-crown"></i></button>
+                <button class="btn btn-ghost" onclick="App.adminDelete(${c.id})" title="O'chirish" style="padding:6px 10px;color:var(--danger)"><i class="fas fa-trash"></i></button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+  },
+
+  switchAdminTab(el, tab) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    const content = document.getElementById('adminTabContent');
+
+    if (tab === 'users') {
+      content.innerHTML = `
+        <table class="data-table">
+          <thead><tr><th>ID</th><th>Ism</th><th>Telefon</th><th>Email</th><th>Ro'yxatdan o'tgan</th><th>Amallar</th></tr></thead>
+          <tbody>
+            ${DB.users.map(u => `
+              <tr>
+                <td>#${u.id}</td>
+                <td><strong>${u.name}</strong></td>
+                <td>${u.phone}</td>
+                <td>${u.email}</td>
+                <td>${Utils.formatDate(u.registered)}</td>
+                <td><button class="btn btn-ghost" style="padding:6px 10px;color:var(--danger)"><i class="fas fa-ban"></i></button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    } else if (tab === 'brands') {
+      content.innerHTML = `
+        <div class="brands-grid">
+          ${DB.brands.map(b => `
+            <div class="brand-card">
+              <div class="brand-logo">${b.logo}</div>
+              <div class="brand-name">${b.name}</div>
+              <div class="brand-count">${b.count} e'lon</div>
+              <button class="btn btn-ghost" style="margin-top:8px;font-size:11px;color:var(--primary)">Tahrirlash</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } else {
+      content.innerHTML = this.renderAdminListings();
+    }
+  },
+
+  adminToggleVip(id) {
+    const car = State.cars.find(c => c.id === id);
+    if (car) {
+      car.vip = !car.vip;
+      Storage.set('customCars', State.cars);
+      Toast.show(car.vip ? '👑 VIP qilindi' : 'VIP olib tashlandi', 'success');
+      this.renderAdmin(document.getElementById('app'));
+    }
+  },
+
+  adminDelete(id) {
+    if (!confirm('Rostdan ham o\'chirmoqchimisiz?')) return;
+    State.cars = State.cars.filter(c => c.id !== id);
+    Storage.set('customCars', State.cars);
+    Toast.show('E\'lon o\'chirildi', 'warning');
+    this.renderAdmin(document.getElementById('app'));
+  }
+};
+
+// ==================== CAR CARD RENDERER ====================
+const CarCard = {
+  render(car) {
+    const isFav = App.isFavorite(car.id);
+    const isNew = Date.now() - car.createdAt < 86400000 * 3;
+
+    return `
+      <div class="car-card ${car.vip ? 'vip' : ''}" onclick="App.openCar(${car.id})">
+        ${car.vip ? '' : ''}
+        <div class="car-image">
+          <img src="${car.images[0]}" alt="${car.brand} ${car.model}" loading="lazy">
+          <div class="car-badges">
+            ${isNew ? '<span class="badge badge-new">YANGI</span>' : ''}
+            ${car.hot ? '<span class="badge badge-hot">🔥 HOT</span>' : ''}
+          </div>
+          <button class="fav-btn ${isFav ? 'active' : ''}" data-fav-id="${car.id}"
+            onclick="App.toggleFavorite(${car.id}, event)">
+            <i class="fas fa-heart"></i>
+          </button>
+        </div>
+        <div class="car-body">
+          <div class="car-brand">${car.brand}</div>
+          <h3 class="car-title">${car.brand} ${car.model}, ${car.year}</h3>
+          <div class="car-price">
+            ${Utils.formatPrice(car.price)}
+            <small>≈ ${Utils.formatPrice(car.priceUsd, 'usd')}</small>
+          </div>
+          <div class="car-specs">
+            <div class="spec">
+              <i class="fas fa-tachometer-alt"></i>
+              <strong>${(car.mileage/1000).toFixed(0)}k km</strong>
+              <span>yurgan</span>
+            </div>
+            <div class="spec">
+              <i class="fas fa-gas-pump"></i>
+              <strong>${car.fuel}</strong>
+              <span>${car.engine}L</span>
+            </div>
+            <div class="spec">
+              <i class="fas fa-cogs"></i>
+              <strong>${car.transmission}</strong>
+              <span>${car.body}</span>
+            </div>
+          </div>
+          <div class="car-footer">
+            <span class="car-location"><i class="fas fa-map-marker-alt"></i> ${car.region}</span>
+            <span class="car-views"><i class="fas fa-eye"></i> ${car.views || 0}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+};
+
+// ==================== EMPTY STATE ====================
+const EmptyState = {
+  render(title, subtitle = '', action = null) {
+    return `
+      <div class="empty-state">
+        <i class="fas fa-search"></i>
+        <h3>${title}</h3>
+        ${subtitle ? `<p>${subtitle}</p>` : ''}
+        ${action ? `<button class="btn btn-primary" onclick="App.navigate('${action}')"><i class="fas fa-plus"></i> E'lon berish</button>` : ''}
+      </div>
+    `;
+  }
+};
+
+// ==================== TOAST ====================
+const Toast = {
+  show(message, type = 'info') {
+    const container = document.getElementById('toastContainer');
+    const icons = { success: 'fa-check-circle', error: 'fa-times-circle', warning: 'fa-exclamation-circle', info: 'fa-info-circle' };
+    const toast = document.createElement('div');
+    toast.className = 'toast ' + type;
+    toast.innerHTML = `<i class="fas ${icons[type] || icons.info}"></i><span>${message}</span>`;
+    container.appendChild(toast);
+    setTimeout(() => toast.remove(), 4000);
+  }
+};
+
+// ==================== INIT ====================
+document.addEventListener('DOMContentLoaded', () => App.init());
+</script>
+
+</body>
+</html>
